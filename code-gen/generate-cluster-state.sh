@@ -1387,13 +1387,9 @@ for ENV_OR_BRANCH in ${SUPPORTED_ENVIRONMENT_TYPES}; do
   set_var "IRSA_KARPENTER_ANNOTATION_KEY_VALUE" "" "${IRSA_BASE_PATH}" "karpenter-controller/arn" "${IRSA_TEMPLATE}"
 
   # Karpenter Fargate worker node security group SSM paths
-  KARPENTER_WORKER_NODE_SG_PREFIX="/pcpt/${TENANT_NAME}-${ENV}/"
-  if [[ "${ENV}" == "customer-hub" ]]; then
-    # customer-hub worker node security group SSM path is non standard
-    KARPENTER_WORKER_NODE_SG_PREFIX="/pcpt/customer-hub/"
-  fi
-  set_var "KARPENTER_FARGATE_WORKER_NODE_SG" "" "${KARPENTER_WORKER_NODE_SG_PREFIX}" "eks/worker-node-sg/id"
-  set_var "KARPENTER_FARGATE_WHITELIST_SG" "" "/pcpt/" "customer-network/ip-whitelist-sg/id"
+  # Both security groups were added to match what CDE worker nodes use
+  set_var "KARPENTER_FARGATE_WORKER_NODE_SG" "" "${ACCOUNT_BASE_PATH}" "${ENV}/eks/worker-node-sg/id"
+  set_var "KARPENTER_FARGATE_WHITELIST_SG" "" "${ACCOUNT_BASE_PATH}" "${ENV}/customer-network/ip-whitelist-sg/id"
 
 
   set_var "CLUSTER_ENDPOINT" "" "${ACCOUNT_BASE_PATH}${ENV}" "/cluster_endpoint"
