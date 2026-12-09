@@ -61,6 +61,39 @@ EOF
   log "Metrics query successful. CPU Usage: ${CPU_USAGE}, Memory Usage: ${MEMORY_USAGE}"
 }
 
+testNrPrometheusPlatformVersionExternalLabel() {
+  export K8S_GIT_BRANCH=${K8S_GIT_BRANCH:-${CI_COMMIT_REF_NAME}}
+  log "Verifying NewRelic Prometheus metrics carry the expected platform version: ${K8S_GIT_BRANCH}"
+
+  RESPONSE=$(curl -s -X POST "${NERDGRAPH_ENDPOINT}" \
+      -H "Content-Type: application/json" \
+      -H "API-Key: ${NEW_RELIC_API_KEY}" \
+      -d @- <<EOF
+{
+  "query": "{
+    actor {
+      account(id: ${NEW_RELIC_ACCOUNT_ID}) {
+        nrql(query: \\"SELECT uniqueCount(ping_cloud_version) AS platformVersionCount FROM Metric WHERE cluster_name = '${CLUSTER_NAME}' AND instrumentation.provider = 'prometheus' AND ping_cloud_version = '${K8S_GIT_BRANCH}' SINCE 15 minutes ago\\") {
+          results
+        }
+      }
+    }
+  }"
+}
+EOF
+  )
+
+  log "Platform version external label query response: ${RESPONSE}"
+
+  NRQL_ERRORS=$(echo "${RESPONSE}" | jq '.errors // [] | length')
+  assertEquals "New Relic should return no query errors" "0" "${NRQL_ERRORS}"
+
+  PLATFORM_VERSION_COUNT=$(echo "${RESPONSE}" | jq -r '.data.actor.account.nrql.results[0].platformVersionCount')
+  assertNotNull "Metrics query returned null platform version count." "${PLATFORM_VERSION_COUNT}"
+  assertTrue "Expected Prometheus metrics with ping_cloud_version='${K8S_GIT_BRANCH}'" \
+    "[[ ${PLATFORM_VERSION_COUNT:-0} -gt 0 ]]"
+}
+
 testOpenSearchMetrics(){
     RESPONSE=$(curl -s -X POST "${NERDGRAPH_ENDPOINT}" \
       -H "Content-Type: application/json" \

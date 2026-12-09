@@ -128,6 +128,11 @@ prometheus-agent:
 #######################################################
 nri-bundle:
   newrelic-prometheus-agent:
+    config:
+      common:
+        # Add the platform version to every scraped metric for NRQL alert filtering.
+        external_labels:
+          ping_cloud_version: ${K8S_GIT_BRANCH}
     extraVolumes:
       - name: os-password
         secret:

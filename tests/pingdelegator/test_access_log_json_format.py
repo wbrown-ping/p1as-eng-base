@@ -18,6 +18,7 @@ EXPECTED_FIELDS = {
     "referrer": str,
     "userAgent": str,
     "httpForwardedFor": str,
+    "log_name": str,
 }
 
 # nginx error log format: "2026/05/21 18:00:00 [warn] 1#1: ..."
