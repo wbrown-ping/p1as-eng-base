@@ -73,6 +73,7 @@ _Changes:_
 - [X] PDO-12453 Karpenter Fargate pod security group policy
 - [X] PDO-12521 Adjust PingDirectoryProxy memory resources
 - [X] PDO-12552 Add Force=true,Replace=true sync options to argocd-p1as-bootstrap and customer-p1-connection Jobs
+- [X] PDO-12678 [v2.4] KMS enablement broken: stale opensearch-gp3 delete-block reintroduced
 
 ### 2.3.0
 

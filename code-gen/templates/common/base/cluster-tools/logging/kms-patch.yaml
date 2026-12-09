@@ -1,4 +1,4 @@
-# Removes original StorageClasses and updates Logstash, Logstash S3 and OpenSearch to use their customer KMS key StorageClasses.
+# Removes the original Logstash StorageClasses and switches both StatefulSets to their KMS StorageClasses.
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
@@ -9,12 +9,6 @@ apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: logstash-s3-gp3
-$patch: delete
----
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: opensearch-gp3
 $patch: delete
 ---
 apiVersion: apps/v1
