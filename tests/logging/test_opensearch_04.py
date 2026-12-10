@@ -227,10 +227,8 @@ class TestOpenSearchBootstrapResources(unittest.TestCase):
         ("os-configteam", "customer_role"),
         ("os-configteam", "alerting_full_access"),
         ("os-configteam", "reports_full_access"),
-        ("os-configteam", "query_save_export"),
         ("os-ping", "all_access"),
         ("os-ping", "reports_full_access"),
-        ("os-ping", "query_save_export"),
     )
 
     # (user, OpenSearch role) pairs for the roles mapped via `users:` instead of `backend_roles:`.
